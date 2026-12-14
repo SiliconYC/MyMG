@@ -11,7 +11,7 @@ const readRoute = (): string => {
 const Brand: React.FC = () => (
   <a className="brand" href="#/" aria-label="MyMG 首页">
     <span className="brand-square" aria-hidden="true"><span/></span>
-    <span>MY<span className="brand-accent">MG</span><small>LABORATORY</small></span>
+    <span><span>MY<span className="brand-accent">MG</span></span><small>LABORATORY</small></span>
   </a>
 );
 
@@ -94,20 +94,40 @@ const ProjectCard: React.FC<{project: MgProject; index: number}> = ({project, in
   </a>
 );
 
+const featured = projects.filter(project => project.featured);
+
 const Home: React.FC = () => (
-  <>
-    <section className="hero page-container">
-      <p className="eyebrow"><span className="eyebrow-line"/> MOTION GRAPHICS / EXPERIMENTAL WORKBENCH</p>
-      <h1>让复杂的事物<br/><span>动</span>起来。</h1>
-      <p className="hero-lead">MyMG 是一座持续生长的动态图形实验室。<br/>打开作品，直接在浏览器中观看、暂停、逐帧研究。</p>
-      <div className="hero-meta"><span>React / TypeScript / Three.js</span><span>无需下载影片</span></div>
+  <main className="page-container">
+    <section className="premieres">
+      <div className="premiere-head">
+        <div>
+          <div className="eyebrow"><span className="eyebrow-line"/> MOTION GRAPHICS LAB</div>
+          <h1>动态<span>图形</span>实验室</h1>
+        </div>
+        <p>浏览器实时渲染　/　可暂停、逐帧查看</p>
+      </div>
+      <div className="section-title">
+        <h2>新作放映</h2><span className="section-side">3D　/　1080P</span>
+      </div>
+      <div className="premiere-grid">
+        {featured.map(p => (
+          <a key={p.id} className="premiere" href={`#/${encodeURIComponent(p.id)}`} data-testid={`project-${p.id}`}>
+            <div className="poster">
+              {p.cover?.type === 'image' && <img src={p.cover.src} alt={p.cover.alt}/>}
+              <span className="poster-play" aria-hidden="true">▶</span>
+            </div>
+            <div className="film-meta"><span>{p.titleEn}</span><span>00:{String(p.durationInFrames/p.fps).padStart(2,'0')}</span></div>
+            <h3>{p.title}</h3>
+            <p>{p.description}</p>
+          </a>
+        ))}
+      </div>
     </section>
-    <section className="projects-section page-container" id="projects">
-      <div className="section-title"><div><span className="section-count">01 / LIBRARY</span><h2>作品目录</h2></div><span className="section-side">{String(projects.length).padStart(2,'0')} PROJECTS</span></div>
-      <div className="project-grid">{projects.map((p,index)=><ProjectCard key={p.id} project={p} index={index}/>)}</div>
+    <section className="projects-section" id="projects">
+      <div className="section-title"><h2>往期作品</h2><span className="section-side">ARCHIVE</span></div>
+      <div className="project-grid">{projects.map((p,index)=>!p.featured && <ProjectCard key={p.id} project={p} index={index}/>)}</div>
     </section>
-    <section className="note-section page-container"><div><span>WHY WE BUILD</span><p>这里存放的是技术原型，不是对外提供商用服务的产品。每一次实验都应该能够被播放、比较与复现。</p></div></section>
-  </>
+  </main>
 );
 
 const ProjectPage: React.FC<{project: MgProject}> = ({project}) => {
@@ -123,6 +143,7 @@ const ProjectPage: React.FC<{project: MgProject}> = ({project}) => {
     player.addEventListener('frameupdate',onFrame);
     player.addEventListener('play',onPlay);
     player.addEventListener('pause',onPause);
+    if(project.featured && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) player.play();
     return ()=>{
       player.removeEventListener('frameupdate',onFrame);
       player.removeEventListener('play',onPlay);
@@ -146,9 +167,12 @@ const ProjectPage: React.FC<{project: MgProject}> = ({project}) => {
     setPlaying(!playing);
   };
   return (
-    <main className="project-page page-container" data-testid="project-player-page">
-      <a href="#/" className="back-link">←　返回所有作品</a>
-      <div className="detail-head"><div><div className="eyebrow detail-kicker">{project.titleEn}</div><h1>{project.title}</h1><p>{project.description}</p></div><span className="status-pill">{project.status}</span></div>
+    <main className={`project-page page-container${project.featured ? " cinema" : ""}`} data-testid="project-player-page">
+      {!project.featured && <a href="#/" className="back-link">←　返回所有作品</a>}
+      <div className="detail-head"><div><div className="eyebrow detail-kicker">{project.titleEn}</div><h1>{project.title}</h1>{!project.featured && <p>{project.description}</p>}</div>
+        {project.featured ? <nav className="switcher" aria-label="切换新作">
+          {featured.map(p => <a key={p.id} href={`#/${p.id}`} aria-current={p.id===project.id?'page':undefined}>{p.title.split(' · ')[0]}</a>)}
+        </nav> : <span className="status-pill">{project.status}</span>}</div>
       <div className="player-shell" data-testid="player-shell">
         <Player ref={playerRef} key={project.id} component={project.component}
           compositionWidth={project.width} compositionHeight={project.height}
@@ -167,7 +191,7 @@ const ProjectPage: React.FC<{project: MgProject}> = ({project}) => {
         <span>/ {project.durationInFrames-1} 帧</span>
       </div>
       <div className="playbar"><div className="frame-actions"><button type="button" onClick={()=>step(-1)} aria-label="后退一帧">← 前一帧</button><button type="button" onClick={()=>step(1)} aria-label="前进一帧">后一帧 →</button></div><span>{project.width} × {project.height} · {project.fps} FPS · {(project.durationInFrames/project.fps).toFixed(1)}S</span></div>
-      <div className="project-notes"><div className="notes-title">关于这项实验</div>{project.notes.map(note=><p key={note}>{note}</p>)}</div>
+      <div className="project-notes"><div className="notes-title">关于这项实验</div>{project.featured && <p>{project.description}</p>}{project.notes.map(note=><p key={note}>{note}</p>)}</div>
       <div className="other-projects"><a href="#/">← 浏览全部 MG 项目</a></div>
     </main>
   );
@@ -184,7 +208,7 @@ export const App: React.FC = () => {
   useEffect(()=>{document.title=project ? `${project.title} | MyMG` : 'MyMG — 动态图形实验室';},[project]);
   return <div className="site-root">
     <header className="site-header"><div className="page-container nav-inner"><Brand/><a href="#/" className="nav-projects">全部项目 <span>↗</span></a></div></header>
-    {route ? (project ? <ProjectPage project={project}/> : <main className="page-container not-found"><h1>没有找到该项目</h1><a href="#/">返回作品目录 →</a></main>) : <Home/>}
+    {route ? (project ? <ProjectPage key={project.id} project={project}/> : <main className="page-container not-found"><h1>没有找到该项目</h1><a href="#/">返回作品目录 →</a></main>) : <Home/>}
     <footer className="site-footer"><div className="page-container footer-inner"><span>MYMG / MOTION GRAPHICS LAB</span><span data-testid="build-id">BUILD {(import.meta.env.VITE_MYMG_BUILD_ID || 'local').slice(0,12)} · © 2026</span></div></footer>
   </div>;
 };

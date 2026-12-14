@@ -5,12 +5,16 @@ import {PendulumClockScene} from '@mymg/pendulum-clock';
 import {SteamEngineScene} from '@mymg/steam-engine';
 import {CpuGpuScene} from '@mymg/cpu-gpu';
 import {AutomaticFireScene} from '@mymg/automatic-fire';
+import {IrisScene} from '@mymg/iris';
+import {MedusaScene} from '@mymg/medusa';
+import {FoldScene} from '@mymg/fold';
 // @mymg-generator-imports
 
 /** Single catalog powers all portal cards and player routes. */
 export type MgProject = {
   id: string;
   compositionId: string;
+  featured?: boolean;
   cover?: {type: 'hbm'} | {type: 'clock'} | {type: 'steam'} | {type: 'cpu-gpu'} | {type: 'automatic-fire'} | {type: 'image'; src: string; alt: string};
   title: string;
   titleEn: string;
@@ -26,6 +30,54 @@ export type MgProject = {
 };
 
 export const projects: readonly MgProject[] = [
+  {
+    id: 'iris',
+    compositionId: 'IrisScene',
+    title: '入瞳 · 九叶光圈',
+    titleEn: 'IRIS / 50 MM',
+    category: '光学 / 机械拆解',
+    cover: {type: 'image', src: './covers/iris.webp', alt: '石墨色镜筒与蓝紫色镀膜镜片'},
+    description: '镜筒沿光轴展开，视线穿过镀膜玻璃，停在九片开合的光圈叶片上。',
+    featured: true, status: '实时 3D',
+    component: IrisScene,
+    durationInFrames: 480, fps: 30, width: 1920, height: 1080,
+    notes: [
+      '先看对焦环上的距离刻度，再跟着镜组分离。转到正面时，留意通光孔的轮廓和叶片接缝的变化。',
+      '镜身、玻璃曲面和光圈均为程序建模。为看清内部结构，镜组间距和开合幅度做了夸张处理，镀膜反射为艺术模拟。',
+    ],
+  },
+  {
+    id: 'medusa',
+    compositionId: 'MedusaScene',
+    title: '浮游 · 深海水母',
+    titleEn: 'MEDUSA / PELAGIC DRIFT',
+    category: '自然 / 生物运动',
+    cover: {type: 'image', src: './covers/medusa.webp', alt: '深蓝海水中舒展的发光水母'},
+    description: '伞盖先收缩，口腕和细长触须随后卷曲。镜头随水母上浮，再缓缓退入深蓝。',
+    featured: true, status: '实时 3D',
+    component: MedusaScene,
+    durationInFrames: 420, fps: 30, width: 1920, height: 1080,
+    notes: [
+      '观察伞缘和触须末端的时间差。每次脉动都从伞盖传向末端，沿途叠加水流造成的侧向偏移。',
+      '伞盖纹理、柔软的褶边和水中悬浮物都由程序生成。这是一种想象中的发光水母。',
+    ],
+  },
+  {
+    id: 'fold',
+    compositionId: 'FoldScene',
+    title: '回环 · 折片雕塑',
+    titleEn: 'FOLD / CYCLIC SCULPTURE',
+    category: '几何 / 动态雕塑',
+    cover: {type: 'image', src: './covers/fold.webp', alt: '朱红色折片组成的扭转圆环'},
+    description: '一圈薄片依次翻转，拧成起伏的曲面。沿着亮边看，可以追踪波峰如何绕行一周。',
+    featured: true, status: '实时 3D',
+    component: FoldScene,
+    durationInFrames: 360, fps: 30, width: 1920, height: 1080,
+    notes: [
+      '每片都有独立的局部坐标系。先沿闭合曲线放置，再绕切线扭转，最后让曲线本身起伏。',
+      '镜头靠近时可以看到明暗交替的片间空隙。十二秒后，轮廓、扭角和视角一起回到起点。',
+    ],
+  },
   {
     id: 'hbm',
     compositionId: 'HBMMustard03Native',
