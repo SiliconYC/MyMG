@@ -24,7 +24,10 @@
     "remotion": "4.0.534",
     "three": "^0.181.0",
     "@mymg/pendulum-clock": "workspace:*",
-    "@mymg/steam-engine": "workspace:*"
+    "@mymg/steam-engine": "workspace:*",
+    "@mymg/iris": "workspace:*",
+    "@mymg/medusa": "workspace:*",
+    "@mymg/fold": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",

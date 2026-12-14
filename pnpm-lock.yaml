@@ -80,6 +80,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  animations/fold/web:
+    dependencies:
+      '@mymg/mg':
+        specifier: workspace:*
+        version: link:../../../packages/mg
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      remotion:
+        specifier: 4.0.534
+        version: 4.0.534(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      three:
+        specifier: ^0.181.0
+        version: 0.181.2
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.18
+      '@types/three':
+        specifier: ^0.181.0
+        version: 0.181.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   animations/hbm/web:
     dependencies:
       '@mymg/mg':
@@ -104,6 +129,56 @@ importers:
       '@types/react':
         specifier: ^19.2.0
         version: 19.3.0
+      '@types/three':
+        specifier: ^0.181.0
+        version: 0.181.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  animations/iris/web:
+    dependencies:
+      '@mymg/mg':
+        specifier: workspace:*
+        version: link:../../../packages/mg
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      remotion:
+        specifier: 4.0.534
+        version: 4.0.534(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      three:
+        specifier: ^0.181.0
+        version: 0.181.2
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.18
+      '@types/three':
+        specifier: ^0.181.0
+        version: 0.181.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
+  animations/medusa/web:
+    dependencies:
+      '@mymg/mg':
+        specifier: workspace:*
+        version: link:../../../packages/mg
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      remotion:
+        specifier: 4.0.534
+        version: 4.0.534(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      three:
+        specifier: ^0.181.0
+        version: 0.181.2
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.18
       '@types/three':
         specifier: ^0.181.0
         version: 0.181.0
@@ -172,24 +247,33 @@ importers:
       '@mymg/automatic-fire':
         specifier: workspace:*
         version: link:../../animations/automatic-fire/web
-      '@mymg/pendulum-clock':
-        specifier: workspace:*
-        version: link:../../animations/pendulum-clock/web
       '@mymg/cpu-gpu':
         specifier: workspace:*
         version: link:../../animations/cpu-gpu/web
       '@mymg/demo':
         specifier: workspace:*
         version: link:../../animations/demo/web
+      '@mymg/fold':
+        specifier: workspace:*
+        version: link:../../animations/fold/web
       '@mymg/hbm':
         specifier: workspace:*
         version: link:../../animations/hbm/web
-      '@mymg/steam-engine':
+      '@mymg/iris':
         specifier: workspace:*
-        version: link:../../animations/steam-engine/web
+        version: link:../../animations/iris/web
+      '@mymg/medusa':
+        specifier: workspace:*
+        version: link:../../animations/medusa/web
       '@mymg/mg':
         specifier: workspace:*
         version: link:../../packages/mg
+      '@mymg/pendulum-clock':
+        specifier: workspace:*
+        version: link:../../animations/pendulum-clock/web
+      '@mymg/steam-engine':
+        specifier: workspace:*
+        version: link:../../animations/steam-engine/web
       '@react-three/fiber':
         specifier: ^9.3.0
         version: 9.8.2(@types/react@19.3.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(three@0.181.2)
@@ -236,24 +320,33 @@ importers:
       '@mymg/automatic-fire':
         specifier: workspace:*
         version: link:../../animations/automatic-fire/web
-      '@mymg/pendulum-clock':
-        specifier: workspace:*
-        version: link:../../animations/pendulum-clock/web
       '@mymg/cpu-gpu':
         specifier: workspace:*
         version: link:../../animations/cpu-gpu/web
       '@mymg/demo':
         specifier: workspace:*
         version: link:../../animations/demo/web
+      '@mymg/fold':
+        specifier: workspace:*
+        version: link:../../animations/fold/web
       '@mymg/hbm':
         specifier: workspace:*
         version: link:../../animations/hbm/web
-      '@mymg/steam-engine':
+      '@mymg/iris':
         specifier: workspace:*
-        version: link:../../animations/steam-engine/web
+        version: link:../../animations/iris/web
+      '@mymg/medusa':
+        specifier: workspace:*
+        version: link:../../animations/medusa/web
       '@mymg/mg':
         specifier: workspace:*
         version: link:../../packages/mg
+      '@mymg/pendulum-clock':
+        specifier: workspace:*
+        version: link:../../animations/pendulum-clock/web
+      '@mymg/steam-engine':
+        specifier: workspace:*
+        version: link:../../animations/steam-engine/web
       '@react-three/fiber':
         specifier: ^9.3.0
         version: 9.8.2(@types/react@19.3.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(three@0.181.2)
@@ -1265,6 +1358,9 @@ packages:
     resolution: {integrity: sha512-HHM3nxyUZ3zAylX8ZEyrDNd2XZOnQ0D5XfunJF5FLQnZbHHYq4UWvW1QfelQNXv1ICNkwYhfxjwfnqivYB6bFg==}
     peerDependencies:
       '@types/react': '*'
+
+  '@types/react@19.2.18':
+    resolution: {integrity: sha512-AnzbBERsrLKtk2XSfTbYRLjQPdy116Sty4q+T+Bp3IC4l6jNBvreVPAHmpq9qhXQM7CXZPjLVmGMw9sy+hxQ3w==}
 
   '@types/react@19.3.0':
     resolution: {integrity: sha512-N0rFCuH9YoxG9/m61l9MfpJKfmLOVU0em7ipIz6TRgSSkvReLB9vL85GB+yr8Bs5leqpvg96JSwF4ZS1s4viQg==}
@@ -2503,13 +2599,13 @@ snapshots:
       '@remotion/timeline-utils': 4.0.534(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
       '@rspack/core': 1.7.11
       '@rspack/plugin-react-refresh': 1.6.1(react-refresh@0.18.0)
-      css-loader: 7.1.4(@rspack/core@1.7.11)(webpack@5.105.0(postcss@8.5.30))
+      css-loader: 7.1.4(@rspack/core@1.7.11)(webpack@5.105.0(esbuild@0.28.1)(postcss@8.5.30))
       esbuild: 0.28.1
       react: 19.2.3
       react-dom: 19.2.3(react@19.2.3)
       react-refresh: 0.18.0
       remotion: 4.0.534(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
-      style-loader: 4.0.0(webpack@5.105.0(postcss@8.5.30))
+      style-loader: 4.0.0(webpack@5.105.0(esbuild@0.28.1)(postcss@8.5.30))
       webpack: 5.105.0(esbuild@0.28.1)(postcss@8.5.30)
     transitivePeerDependencies:
       - '@minify-html/node'
@@ -3052,6 +3148,10 @@ snapshots:
     dependencies:
       '@types/react': 19.3.0
 
+  '@types/react@19.2.18':
+    dependencies:
+      csstype: 3.2.3
+
   '@types/react@19.3.0':
     dependencies:
       csstype: 3.2.3
@@ -3226,7 +3326,7 @@ snapshots:
       shebang-command: 2.0.0
       which: 2.0.2
 
-  css-loader@7.1.4(@rspack/core@1.7.11)(webpack@5.105.0(postcss@8.5.30)):
+  css-loader@7.1.4(@rspack/core@1.7.11)(webpack@5.105.0(esbuild@0.28.1)(postcss@8.5.30)):
     dependencies:
       icss-utils: 5.1.0(postcss@8.5.30)
       postcss: 8.5.30
@@ -3693,7 +3793,7 @@ snapshots:
 
   strip-final-newline@2.0.0: {}
 
-  style-loader@4.0.0(webpack@5.105.0(postcss@8.5.30)):
+  style-loader@4.0.0(webpack@5.105.0(esbuild@0.28.1)(postcss@8.5.30)):
     dependencies:
       webpack: 5.105.0(esbuild@0.28.1)(postcss@8.5.30)
 
