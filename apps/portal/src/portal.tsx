@@ -68,6 +68,23 @@ const AutomaticArtwork: React.FC = () => (
   </div>
 );
 
+declare const __MG_HISTORY__: Record<string, Pick<MgProject, 'createdAt' | 'updatedAt'>>;
+
+const Dates: React.FC<{project: MgProject}> = ({project}) => {
+  const {createdAt, updatedAt} = __MG_HISTORY__[project.id] ?? project;
+  return <div className="project-dates" data-testid="project-dates">
+    <span>创建 <time dateTime={createdAt}>{createdAt}</time></span>
+    <span>最后修改 <time dateTime={updatedAt}>{updatedAt}</time></span>
+  </div>;
+};
+
+const EditionLink: React.FC<{project: MgProject}> = ({project}) => {
+  const other = project.remakeOf ? getProject(project.remakeOf) : projects.find(p => p.remakeOf === project.id);
+  return other ? <a className="edition-link" href={`#/${other.id}`}>
+    {project.remakeOf ? '观看原版' : '观看重制版'}　{other.title} ↗
+  </a> : null;
+};
+
 const ProjectCard: React.FC<{project: MgProject; index: number}> = ({project, index}) => (
   <a className="project-card" href={`#/${encodeURIComponent(project.id)}`} data-testid={`project-${project.id}`}>
     <div className="project-art">
@@ -89,6 +106,7 @@ const ProjectCard: React.FC<{project: MgProject; index: number}> = ({project, in
       <div className="card-kicker"><span>{project.category}</span><span className="status-dot"/> {project.status}</div>
       <div className="card-title">{project.title}</div>
       <p>{project.description}</p>
+      <Dates project={project}/>
       <div className="card-footer">{(project.durationInFrames/project.fps).toFixed(1)} 秒　·　{project.width} × {project.height}　·　{project.fps} 帧/秒 <span>→</span></div>
     </div>
   </a>
@@ -116,9 +134,10 @@ const Home: React.FC = () => (
               {p.cover?.type === 'image' && <img src={p.cover.src} alt={p.cover.alt}/>}
               <span className="poster-play" aria-hidden="true">▶</span>
             </div>
-            <div className="film-meta"><span>{p.titleEn}</span><span>00:{String(p.durationInFrames/p.fps).padStart(2,'0')}</span></div>
+            <div className="film-meta"><span>{p.remakeOf ? '重制　/　'+p.titleEn.split(' / ')[0] : p.titleEn}</span><span>00:{String(p.durationInFrames/p.fps).padStart(2,'0')}</span></div>
             <h3>{p.title}</h3>
             <p>{p.description}</p>
+            <Dates project={p}/>
           </a>
         ))}
       </div>
@@ -171,7 +190,7 @@ const ProjectPage: React.FC<{project: MgProject}> = ({project}) => {
       {!project.featured && <a href="#/" className="back-link">←　返回所有作品</a>}
       <div className="detail-head"><div><div className="eyebrow detail-kicker">{project.titleEn}</div><h1>{project.title}</h1>{!project.featured && <p>{project.description}</p>}</div>
         {project.featured ? <nav className="switcher" aria-label="切换新作">
-          {featured.map(p => <a key={p.id} href={`#/${p.id}`} aria-current={p.id===project.id?'page':undefined}>{p.title.split(' · ')[0]}</a>)}
+          {featured.filter(p => Boolean(p.remakeOf) === Boolean(project.remakeOf)).map(p => <a key={p.id} href={`#/${p.id}`} aria-current={p.id===project.id?'page':undefined}>{p.title.split(' · ')[0]}</a>)}
         </nav> : <span className="status-pill">{project.status}</span>}</div>
       <div className="player-shell" data-testid="player-shell">
         <Player ref={playerRef} key={project.id} component={project.component}
@@ -192,6 +211,7 @@ const ProjectPage: React.FC<{project: MgProject}> = ({project}) => {
         <span>/ {project.durationInFrames-1} 帧</span>
       </div>
       <div className="playbar"><div className="frame-actions"><button type="button" onClick={()=>step(-1)} aria-label="后退一帧">← 前一帧</button><button type="button" onClick={()=>step(1)} aria-label="前进一帧">后一帧 →</button></div><span>{project.width} × {project.height} · {project.fps} FPS · {(project.durationInFrames/project.fps).toFixed(1)}S</span></div>
+      <div className="project-record"><Dates project={project}/><EditionLink project={project}/></div>
       <div className="project-notes"><div className="notes-title">关于这项实验</div>{project.featured && <p>{project.description}</p>}{project.notes.map(note=><p key={note}>{note}</p>)}</div>
       <div className="other-projects"><a href="#/">← 浏览全部 MG 项目</a></div>
     </main>

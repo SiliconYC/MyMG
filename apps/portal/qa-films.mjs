@@ -8,10 +8,11 @@ const out = resolve(process.env.MYMG_QA_OUTPUT ?? '../../本地测试留痕/port
 await mkdir(out, {recursive:true});
 const browser = await chromium.launch({args:['--enable-unsafe-swiftshader','--autoplay-policy=document-user-activation-required']});
 const errors = [];
+const films=['iris','medusa','fold','loom','vias','beat'];
 try {
   // A click on the gallery already grants user activation. Open deep links
   // in fresh contexts as well, where an audio context can remain suspended.
-  for (const id of ['iris','medusa','fold']) {
+  for (const id of films) {
     const direct = await browser.newPage({reducedMotion:'no-preference'});
     try {
       await direct.goto(new URL('#/'+id,site).href);
@@ -54,14 +55,26 @@ try {
     return total/pixels[0].length;
   }, [a,b].map(buffer=>buffer.toString('base64')));
   await page.goto(site,{waitUntil:'networkidle'});
+  const dates = await page.locator('a[data-testid^=project-]').evaluateAll(cards => cards.map(card=>({
+    id:card.getAttribute('href').slice(2),
+    days:[...card.querySelectorAll('[data-testid=project-dates] time')].map(t=>t.dateTime),
+  })));
+  assert.ok(dates.length>0);
+  for(const {id,days} of dates){
+    assert.equal(days.length,2,id+' missing creation/update dates');
+    for(const day of days) assert.equal(new Date(day).toISOString().slice(0,10),day);
+    assert.ok(days[0]<=days[1]);
+  }
+  console.log(dates.length,'cards show both dates');
   await page.screenshot({path:resolve(out,'library.png')});
-  for (const id of ['iris','medusa','fold']) {
+  for (const id of films) {
     const card = page.getByTestId('project-'+id);
     await card.locator('img').evaluate(img=>img.decode());
     await card.click();
     await page.waitForFunction(()=>Number(document.querySelector('[data-testid=frame-readout]')?.textContent)>2);
     await page.getByRole('button',{name:'暂停播放'}).click();
     const frozen = await frame();
+    assert.deepEqual(await page.getByTestId('project-dates').locator('time').evaluateAll(times=>times.map(t=>t.dateTime)),dates.find(d=>d.id===id).days);
     await page.waitForTimeout(250);
     assert.equal(await frame(),frozen);
     const canvas = page.locator('canvas');
@@ -104,6 +117,19 @@ try {
     assert.equal(await frame(),0);
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
     await page.screenshot({path:resolve(out,id+'-mobile.png')});
+  }
+  for(const [remake,original] of [['loom','cpu-gpu'],['vias','hbm'],['beat','pendulum-clock']]){
+    await page.goto(new URL('#/'+remake,site).href);
+    await page.locator('.edition-link[href="#/'+original+'"]').click();
+    await page.locator('.edition-link[href="#/'+remake+'"]').waitFor();
+    await page.locator('canvas').first().waitFor();
+    assert.deepEqual(await page.getByTestId('project-dates').locator('time').evaluateAll(ts=>ts.map(t=>t.dateTime)),
+      dates.find(d=>d.id===original).days);
+    await page.locator('.edition-link[href="#/'+remake+'"]').click();
+    await page.locator('.switcher a[aria-current=page][href="#/'+remake+'"]').waitFor();
+    assert.equal(await frame(),0);
+    assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),390);
+    await page.screenshot({path:resolve(out,remake+'-mobile.png')});
   }
   assert.deepEqual(errors,[]);
   console.log('Mobile layout, reduced motion and switching passed');

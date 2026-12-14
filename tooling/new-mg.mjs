@@ -5,6 +5,9 @@ import {resolve, dirname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 
+import {shanghaiDate} from './project-dates.mjs';
+
+const today=shanghaiDate();
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
 const [slug,title]=process.argv.slice(2);
 if(!slug || !/^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/.test(slug) || !title?.trim()){
@@ -23,6 +26,7 @@ const imp="import {"+componentName+"} from '@mymg/"+slug+"';\n";
 const object=[
   '  {',
   "    id: '"+slug+"',",
+  "    createdAt: '"+today+"', updatedAt: '"+today+"',",
   "    compositionId: '"+componentName+"',",
   '    title: '+JSON.stringify(title.trim())+',',
   '    titleEn: '+JSON.stringify(slug.toUpperCase())+',',
@@ -73,5 +77,5 @@ for (const app of ['apps/portal/package.json','apps/studio/package.json']){
   writeFileSync(path,JSON.stringify(manifest,null,2)+'\n');
 }
 console.log('Scaffold created. Regenerating the real pnpm lockfile...');
-execFileSync('pnpm',['install','--lockfile-only','--offline'],{cwd:root,stdio:'inherit'});
+execFileSync(process.platform==='win32'?'pnpm.cmd':'pnpm',['install','--lockfile-only','--offline'],{cwd:root,stdio:'inherit',shell:process.platform==='win32'});
 console.log('Created '+slug+'; run pnpm check, build:portal and qa:portal:react.');

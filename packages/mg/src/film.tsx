@@ -34,6 +34,8 @@ export const FilmCanvas: React.FC<{build: Film}> = ({build}) => {
         }
       });
       resources.forEach(x => x.dispose());
+      // StrictMode remounts on the same canvas. Clear the previous pass's blending state.
+      renderer.resetState();
       renderer.dispose();
       draw.current = undefined;
     };

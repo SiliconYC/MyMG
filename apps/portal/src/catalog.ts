@@ -8,11 +8,17 @@ import {AutomaticFireScene} from '@mymg/automatic-fire';
 import {IrisScene} from '@mymg/iris';
 import {MedusaScene} from '@mymg/medusa';
 import {FoldScene} from '@mymg/fold';
+import {LoomScene} from '@mymg/loom';
+import {ViasScene} from '@mymg/vias';
+import {BeatScene} from '@mymg/beat';
 // @mymg-generator-imports
 
 /** Single catalog powers all portal cards and player routes. */
 export type MgProject = {
   id: string;
+  createdAt: string;
+  updatedAt: string;
+  remakeOf?: string;
   compositionId: string;
   featured?: boolean;
   cover?: {type: 'hbm'} | {type: 'clock'} | {type: 'steam'} | {type: 'cpu-gpu'} | {type: 'automatic-fire'} | {type: 'image'; src: string; alt: string};
@@ -31,7 +37,65 @@ export type MgProject = {
 
 export const projects: readonly MgProject[] = [
   {
+    id: 'loom',
+    createdAt: '2026-12-14', updatedAt: '2026-12-14',
+    remakeOf: 'cpu-gpu',
+    compositionId: 'LoomScene',
+    title: '像素织机 · CPU 与 GPU',
+    titleEn: 'PIXEL LOOM / CPU + GPU',
+    category: '计算 / 并行与分支',
+    cover: {type: 'image', src: './covers/loom.webp', alt: '橙色和蓝色的两台像素织机'},
+    description: '两台像素织机拼出同一片落日。换成夜景时，为什么先织完的那台反而落后了？',
+    featured: true, status: '实时 3D',
+    component: LoomScene,
+    durationInFrames: 840, fps: 30, width: 1920, height: 1080,
+    notes: [
+      '每幅画有 96 格。左边的 CPU 有 4 个独立工位，右边的 GPU 用 12 条通道同时执行一条指令。',
+      '绘制落日时，每格执行相同的操作。换成夜景时，假设每行均匀混合四条等长的条件分支。GPU 分四次处理，每次只有三条通道工作。CPU 的四个工位可以分别选路。',
+      '这是控制流分歧的简化模型。工位数和每拍耗时为演示设定，实际性能还取决于架构、调度和访存。',
+    ],
+  },
+  {
+    id: 'vias',
+    createdAt: '2026-12-14', updatedAt: '2026-12-14',
+    remakeOf: 'hbm',
+    compositionId: 'ViasScene',
+    title: '穿硅而过 · HBM',
+    titleEn: 'THROUGH SILICON / HBM',
+    category: '存储 / 数据路径',
+    cover: {type: 'image', src: './covers/vias.webp', alt: '铜色垂直互连和蓝色存储阵列'},
+    description: '跟随一束读出的数据，从堆叠的 DRAM 向下穿过硅片，再沿中介层横向抵达 GPU。',
+    featured: true, status: '实时 3D',
+    component: ViasScene,
+    durationInFrames: 720, fps: 30, width: 1920, height: 1080,
+    notes: [
+      '从上往下看，存储阵列占据大部分面积。换到侧面，才能看到硅通孔（TSV）和层间连接怎样串起各层。',
+      '镜头切入封装下方，数据从底部接口进入硅中介层，在密集的并行线路上抵达相邻的 GPU。堆叠提高容量密度，宽接口让更多数据能在同一时间传输。',
+      '示意采用带底层芯片与硅中介层的封装。层数、线数、信号亮度和传播速度均为可视化设定。',
+    ],
+  },
+  {
+    id: 'beat',
+    createdAt: '2026-12-14', updatedAt: '2026-12-14',
+    remakeOf: 'pendulum-clock',
+    compositionId: 'BeatScene',
+    title: '放走半齿 · 摆钟擒纵',
+    titleEn: 'HALF A TOOTH / ESCAPEMENT',
+    category: '机械 / 时间计量',
+    cover: {type: 'image', src: './covers/beat.webp', alt: '黄铜擒纵轮与红宝石擒纵瓦'},
+    description: '追踪一枚金色轮齿。两块红宝石擒纵瓦交替接手，把持续的驱动力分成一拍一拍。',
+    featured: true, status: '实时 3D',
+    component: BeatScene,
+    durationInFrames: 780, fps: 30, width: 1920, height: 1080,
+    notes: [
+      '这次选用静止式锚形擒纵。轮齿停在锁面时，摆锤还在运动。接近中点时轮齿离开锁面，沿冲面滑过，给摆锤补充能量。',
+      '左右两瓦错开半个齿距。每半摆放行半齿，一个完整往复放行一齿。注意慢镜中轮齿与红宝石的接触点。',
+      '演示以几何约束驱动轮齿和锚叉，省略动力轮系与摩擦。为看清交接，摆幅和细节镜头的时间比例经过调整。',
+    ],
+  },
+  {
     id: 'iris',
+    createdAt: '2026-12-14', updatedAt: '2026-12-14',
     compositionId: 'IrisScene',
     title: '入瞳 · 九叶光圈',
     titleEn: 'IRIS / 50 MM',
@@ -48,6 +112,7 @@ export const projects: readonly MgProject[] = [
   },
   {
     id: 'medusa',
+    createdAt: '2026-12-14', updatedAt: '2026-12-14',
     compositionId: 'MedusaScene',
     title: '浮游 · 深海水母',
     titleEn: 'MEDUSA / PELAGIC DRIFT',
@@ -64,6 +129,7 @@ export const projects: readonly MgProject[] = [
   },
   {
     id: 'fold',
+    createdAt: '2026-12-14', updatedAt: '2026-12-14',
     compositionId: 'FoldScene',
     title: '回环 · 折片雕塑',
     titleEn: 'FOLD / CYCLIC SCULPTURE',
@@ -80,6 +146,7 @@ export const projects: readonly MgProject[] = [
   },
   {
     id: 'hbm',
+    createdAt: '2026-10-15', updatedAt: '2026-10-16',
     compositionId: 'HBMMustard03Native',
     cover: {type: 'hbm'}, 
     title: 'HBM 高带宽存储器',
@@ -101,6 +168,7 @@ export const projects: readonly MgProject[] = [
   },
   {
     id: 'demo',
+    createdAt: '2026-10-16', updatedAt: '2026-10-16',
     compositionId: 'MGDemo',
     title: 'MG 入门动画',
     titleEn: 'MOTION / STARTER SCENE',
@@ -116,6 +184,7 @@ export const projects: readonly MgProject[] = [
   },
   {
     id: 'pendulum-clock',
+    createdAt: '2026-10-16', updatedAt: '2026-10-18',
     compositionId: 'PendulumClockScene',
     cover: {type: 'clock'},
     title: '机械摆钟 · 擒纵机构',
@@ -139,6 +208,7 @@ export const projects: readonly MgProject[] = [
   },
   {
     id: 'steam-engine',
+    createdAt: '2026-10-16', updatedAt: '2026-10-17',
     compositionId: 'SteamEngineScene',
     cover: {type: 'steam'},
     title: '蒸汽机 · 离心调速',
@@ -155,6 +225,7 @@ export const projects: readonly MgProject[] = [
   },
   {
     id: 'cpu-gpu',
+    createdAt: '2026-10-16', updatedAt: '2026-10-17',
     compositionId: 'CpuGpuScene',
     cover: {type: 'cpu-gpu'},
     title: 'CPU 与 GPU：两种计算方式',
@@ -181,6 +252,7 @@ export const projects: readonly MgProject[] = [
   },
   {
     id: 'automatic-fire',
+    createdAt: '2026-10-16', updatedAt: '2026-10-16',
     compositionId: 'AutomaticFireScene',
     cover: {type: 'automatic-fire'},
     title: '連發的原理 · 槍機的循環',

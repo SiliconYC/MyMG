@@ -36,6 +36,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  animations/beat/web:
+    dependencies:
+      '@mymg/mg':
+        specifier: workspace:*
+        version: link:../../../packages/mg
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      remotion:
+        specifier: 4.0.534
+        version: 4.0.534(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      three:
+        specifier: ^0.181.0
+        version: 0.181.2
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.18
+      '@types/three':
+        specifier: ^0.181.0
+        version: 0.181.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   animations/cpu-gpu/web:
     dependencies:
       '@react-three/fiber':
@@ -161,6 +186,31 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  animations/loom/web:
+    dependencies:
+      '@mymg/mg':
+        specifier: workspace:*
+        version: link:../../../packages/mg
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      remotion:
+        specifier: 4.0.534
+        version: 4.0.534(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      three:
+        specifier: ^0.181.0
+        version: 0.181.2
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.18
+      '@types/three':
+        specifier: ^0.181.0
+        version: 0.181.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   animations/medusa/web:
     dependencies:
       '@mymg/mg':
@@ -242,11 +292,39 @@ importers:
         specifier: ^5.9.3
         version: 5.9.3
 
+  animations/vias/web:
+    dependencies:
+      '@mymg/mg':
+        specifier: workspace:*
+        version: link:../../../packages/mg
+      react:
+        specifier: 19.2.3
+        version: 19.2.3
+      remotion:
+        specifier: 4.0.534
+        version: 4.0.534(react-dom@19.2.3(react@19.2.3))(react@19.2.3)
+      three:
+        specifier: ^0.181.0
+        version: 0.181.2
+    devDependencies:
+      '@types/react':
+        specifier: ^19.2.0
+        version: 19.2.18
+      '@types/three':
+        specifier: ^0.181.0
+        version: 0.181.0
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
+
   apps/portal:
     dependencies:
       '@mymg/automatic-fire':
         specifier: workspace:*
         version: link:../../animations/automatic-fire/web
+      '@mymg/beat':
+        specifier: workspace:*
+        version: link:../../animations/beat/web
       '@mymg/cpu-gpu':
         specifier: workspace:*
         version: link:../../animations/cpu-gpu/web
@@ -262,6 +340,9 @@ importers:
       '@mymg/iris':
         specifier: workspace:*
         version: link:../../animations/iris/web
+      '@mymg/loom':
+        specifier: workspace:*
+        version: link:../../animations/loom/web
       '@mymg/medusa':
         specifier: workspace:*
         version: link:../../animations/medusa/web
@@ -274,6 +355,9 @@ importers:
       '@mymg/steam-engine':
         specifier: workspace:*
         version: link:../../animations/steam-engine/web
+      '@mymg/vias':
+        specifier: workspace:*
+        version: link:../../animations/vias/web
       '@react-three/fiber':
         specifier: ^9.3.0
         version: 9.8.2(@types/react@19.3.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(three@0.181.2)
@@ -320,6 +404,9 @@ importers:
       '@mymg/automatic-fire':
         specifier: workspace:*
         version: link:../../animations/automatic-fire/web
+      '@mymg/beat':
+        specifier: workspace:*
+        version: link:../../animations/beat/web
       '@mymg/cpu-gpu':
         specifier: workspace:*
         version: link:../../animations/cpu-gpu/web
@@ -335,6 +422,9 @@ importers:
       '@mymg/iris':
         specifier: workspace:*
         version: link:../../animations/iris/web
+      '@mymg/loom':
+        specifier: workspace:*
+        version: link:../../animations/loom/web
       '@mymg/medusa':
         specifier: workspace:*
         version: link:../../animations/medusa/web
@@ -347,6 +437,9 @@ importers:
       '@mymg/steam-engine':
         specifier: workspace:*
         version: link:../../animations/steam-engine/web
+      '@mymg/vias':
+        specifier: workspace:*
+        version: link:../../animations/vias/web
       '@react-three/fiber':
         specifier: ^9.3.0
         version: 9.8.2(@types/react@19.3.0)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)(three@0.181.2)
