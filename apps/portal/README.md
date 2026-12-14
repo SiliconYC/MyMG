@@ -33,3 +33,21 @@
 - React Three.js 實時 WebGL 場景，21 秒循環、30 FPS、630 幀；可拖曳、逐幀、暫停。
 - 相同指令與分歧工作兩種情境，實際動態 3D 運算單元和輸出格，不用影片、圖片序列或替代玩家。
 - 檢查：`pnpm check`、`pnpm build:portal`、`pnpm --filter @mymg/portal qa:cpu-gpu`（需先啟動預覽及 Playwright Chromium）。
+
+## 作品日期与独立重制
+
+首页卡片和播放页都显示创建日期、最后修改日期。两项日期按北京时间计算，格式为 `YYYY-MM-DD`。
+
+- `tooling/new-mg.mjs` 按创建当天填写注册表的 `createdAt` 和 `updatedAt`。在未提交作品、浅克隆或无 Git 的源码包中，这两个值用作后备记录。
+- 开发服务器启动和门户构建时，`tooling/project-dates.mjs` 读取 `animations/<id>/web/src/` 与 `web/public/` 的非合并提交，按提交作者时间取最早和最晚的日期。Pages 检出完整历史后自动计算，访客浏览时无需访问 GitHub API。更新共享播放器、依赖、说明或封面不会重置作品日期。
+- 每次重制都使用新的目录、路由与 Studio ID。在新条目填写 `remakeOf` 指向原版 ID，播放页会提供双向链接。
+
+| 主题 | 原版 | 重制 | Studio |
+| --- | --- | --- | --- |
+| CPU 与 GPU | `#/cpu-gpu` | `#/loom` | `LoomScene` |
+| HBM | `#/hbm` | `#/vias` | `ViasScene` |
+| 摆钟擒纵 | `#/pendulum-clock` | `#/beat` | `BeatScene` |
+
+在生产预览服务器启动后执行 `pnpm --filter @mymg/portal qa:films`，可核对日期、直链、逐帧、循环、手机版布局和新旧版切换。合辑视频存放在仓库根目录的 `output/`，由 Git 忽略。
+
+关于模型的技术背景可参见 [NVIDIA 的 SIMT 与分支说明](https://docs.nvidia.com/cuda/archive/13.3.0/cuda-programming-guide/01-introduction/programming-model.html)、[AMD 的 HBM 接口说明](https://docs.amd.com/r/en-US/am011-versal-acap-trm/High-Bandwidth-Memory-Interface) 和 [AWCI 的静止式擒纵几何说明](https://www.awci.com/wp-content/uploads/ht/July2010.pdf#page=14)。

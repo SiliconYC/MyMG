@@ -40,6 +40,8 @@ jobs:
         uses: actions/configure-pages@v5
       - name: Checkout dev
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - name: Enable pnpm
         uses: pnpm/action-setup@v4
         with:

@@ -31,7 +31,10 @@
     "@mymg/steam-engine": "workspace:*",
     "@mymg/iris": "workspace:*",
     "@mymg/medusa": "workspace:*",
-    "@mymg/fold": "workspace:*"
+    "@mymg/fold": "workspace:*",
+    "@mymg/loom": "workspace:*",
+    "@mymg/vias": "workspace:*",
+    "@mymg/beat": "workspace:*"
   },
   "devDependencies": {
     "@types/react": "^19.2.0",
