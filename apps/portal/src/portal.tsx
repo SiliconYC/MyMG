@@ -175,6 +175,7 @@ const ProjectPage: React.FC<{project: MgProject}> = ({project}) => {
         </nav> : <span className="status-pill">{project.status}</span>}</div>
       <div className="player-shell" data-testid="player-shell">
         <Player ref={playerRef} key={project.id} component={project.component}
+          initiallyMuted={project.featured}
           compositionWidth={project.width} compositionHeight={project.height}
           fps={project.fps} durationInFrames={project.durationInFrames} loop
           style={{width:'100%',aspectRatio:`${project.width} / ${project.height}`,display:'block'}}

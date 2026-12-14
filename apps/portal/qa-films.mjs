@@ -6,9 +6,24 @@ import {chromium} from 'playwright';
 const site = process.env.MYMG_QA_URL ?? 'http://127.0.0.1:4173/MyMG/';
 const out = resolve(process.env.MYMG_QA_OUTPUT ?? '../../本地测试留痕/portal/kinetics');
 await mkdir(out, {recursive:true});
-const browser = await chromium.launch({args:['--enable-unsafe-swiftshader']});
+const browser = await chromium.launch({args:['--enable-unsafe-swiftshader','--autoplay-policy=document-user-activation-required']});
 const errors = [];
 try {
+  // A click on the gallery already grants user activation. Open deep links
+  // in fresh contexts as well, where an audio context can remain suspended.
+  for (const id of ['iris','medusa','fold']) {
+    const direct = await browser.newPage({reducedMotion:'no-preference'});
+    try {
+      await direct.goto(new URL('#/'+id,site).href);
+      await direct.waitForFunction(
+        () => Number(document.querySelector('[data-testid=frame-readout]')?.textContent)>2,
+        null,{timeout:10000}
+      );
+      console.log(id,'direct link started without user input');
+    } finally {
+      await direct.close();
+    }
+  }
   const page = await browser.newPage({viewport:{width:1440,height:900}});
   page.on('pageerror', e => errors.push(e.message));
   page.on('console', m => {if (m.type()==='error') errors.push(m.text())});
